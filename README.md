@@ -1,4 +1,4 @@
-# JavaSkype
+# JavaSkypeCommunity
 
 # Forked off the old JavaSkype repo
 
