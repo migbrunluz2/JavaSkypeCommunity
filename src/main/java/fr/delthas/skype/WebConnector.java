@@ -17,8 +17,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 class WebConnector {
-  private static final Logger logger = Logger.getLogger("fr.delthas.skype.web");
-  private static final String SERVER_HOSTNAME = "https://api.skype.com";
+  private static final Logger logger = Logger.getLogger("pipe.skype.dev");
+  private static final String SERVER_HOSTNAME = "https://api.skype.dev";
   private final Skype skype;
   private final String username, password;
   private String skypeToken;
@@ -89,7 +89,7 @@ class WebConnector {
     updateUser(selfJSON, false);
     
     String profilesResponse =
-            sendRequest(Method.GET, "https://contacts.skype.com/contacts/v2/users/" + getSelfLiveUsername() + "/contacts", true).body();
+            sendRequest(Method.GET, "https://contacts.skype.dev/contacts/v2/users/" + getSelfLiveUsername() + "/contacts", true).body();
     try {
       JSONObject json = new JSONObject(profilesResponse);
       if (json.optString("message", null) != null) {
@@ -190,7 +190,7 @@ class WebConnector {
               "passwordHash", base64hash).body();
     } else {
       logger.finest("Getting Microsoft token");
-      response = sendRequest(Method.POST, "/rps/skypetoken", "scopes", "client", "clientVersion", "0/7.12.0.101/", "access_token", token, "partner", "999").body();
+      response = sendRequest(Method.POST, "/rps/v1/rps/skypetoken", "scopes", "client", "clientVersion", "0/7.12.0.101/", "access_token", token, "partner", "999").body();
     }
     try {
       JSONObject jsonResponse = new JSONObject(response);
