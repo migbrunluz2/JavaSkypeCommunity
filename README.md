@@ -1,8 +1,9 @@
 # JavaSkype
 
+# Forked off the old JavaSkype repo
 
 ## Recent changes
-- Uses Skype Community (Revival),you'll have to join their [https://discord.gg/skype](Discord server) to use this and have an Account.
+- Uses Skype Community (Revival),you'll have to join their [Discord server](https://discord.gg/skype) to use this and have an Account to try this out.
 
 ## Introduction
 
